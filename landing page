@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Join Cricket Updates — Telegram</title>
+  <style>
+    :root{--bg-url:url('https://i.ibb.co/0V1Gg1yW/2527b521819a8ebec757b63285592e58.jpg') /* updated */;--accent:#ffdd57;--text:#ffffff}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background-image: var(https://pragativadi.com/wp-content/uploads/2025/11/Virat-Kohli-Turns-37-Celebrating-the-Records-Milestones-and-Legacy-of-Crickets-King.webp);
+      background-size: cover;background-position:center center;
+      display:flex;align-items:center;justify-content:center;color:var(--text);
+    }
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.65));backdrop-filter:blur(2px)}
+    .card{position:relative;z-index:2;max-width:760px;width:94%;margin:20px;padding:28px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.5);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.12));}
+    h1{margin:0 0 8px;font-size:clamp(20px,4vw,32px);letter-spacing:0.2px}
+    p.lead{margin:0 0 18px;opacity:0.95}
+    .countdown{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .timer{font-weight:700;font-size:28px;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,0.03);min-width:120px;text-align:center}
+    .join-btn{display:inline-block;padding:20px 30px;font-size:18px;border-radius:14px;background:var(--accent);color:#111;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,0.4);transition:transform .12s ease,box-shadow .12s ease}
+    .join-btn:active{transform:translateY(1px)}
+    .note{font-size:13px;opacity:0.95;margin-top:14px}
+    .disclaimer{margin-top:18px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px;line-height:1.35}
+    .footer{margin-top:12px;font-size:12px;opacity:0.9}
+    @media (max-width:420px){.timer{font-size:20px;min-width:96px}}
+  </style>
+</head>
+<body>
+  <div class="overlay" aria-hidden="true"></div>
+  <main class="card" role="main">
+    <div style="text-align:center; margin-bottom:18px;">
+      <img src="https://i.ibb.co/MxX1Jr0L/photo-2025-11-27-20-40-35.jpg" alt="Logo" style="width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,0.4);">
+      <div style="margin-top:10px;font-weight:700;font-size:18px;">TIGER MEMAN ( Calling 📞 )</div>
+    </div>
+    <h1>Cricket Updates & Analysis</h1>
+    <p class="lead">Join our Telegram channel for quick score updates, analysis, and fan discussion.</p>
+
+    <div class="countdown" aria-live="polite">
+      <div class="timer" id="timer">60s</div>
+      <div>
+        <a id="joinBtn" class="join-btn" href="https://t.me/+GJr5SV_PmapkMjFl" target="_blank" rel="noopener">Join Now</a>
+        <div class="note" id="note">You will be redirected when the countdown finishes.</div>
+      </div>
+    </div>
+
+    <div class="disclaimer" id="disclaimer">
+      <strong>Disclaimer:</strong>
+      <div style="margin-top:6px">This channel shares cricket updates, analysis, and general information for fans. It does not provide or promote betting or gambling, and no outcomes are guaranteed. Joining or acting on information is at your own discretion—please verify independently and act responsibly.</div>
+    </div>
+
+    <div class="footer">Tip: Save this page as <code>index.html</code> and upload to Netlify, Vercel, or GitHub Pages.</div>
+  </main>
+
+  <script>
+    (function(){
+      var seconds = 60;
+      var timerEl = document.getElementById('timer');
+      var note = document.getElementById('note');
+      var joinBtn = document.getElementById('joinBtn');
+
+      function update(){
+        timerEl.textContent = seconds + 's';
+        if(seconds <= 0){
+          timerEl.textContent = '0s';
+          note.textContent = 'Opening Telegram...';
+          // open link in new tab and focus
+          try{ window.open(joinBtn.href, '_blank'); }catch(e){}
+          clearInterval(interval);
+        }
+        seconds--;
+      }
+      update();
+      var interval = setInterval(update,1000);
+
+      // accessibility: pressing Enter on timer will open link
+      timerEl.tabIndex = 0;
+      timerEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') window.open(joinBtn.href,'_blank'); });
+
+    })();
+  </script>
+</body>
+</html>
